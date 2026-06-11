@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday My Pacar 🤍</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow-x:hidden;
+text-align:center;
+min-height:100vh;
+}
+
+.container{
+padding:30px;
+}
+
+.love-container{
+margin-top:80px;
+cursor:pointer;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.love-heart{
+font-size:120px;
+animation:heartbeat 1.2s infinite;
+filter:drop-shadow(0 0 20px rgba(255,255,255,.7));
+user-select:none;
+}
+
+.love-text{
+font-size:24px;
+font-weight:bold;
+color:white;
+margin-top:15px;
+text-shadow:0 0 10px rgba(255,255,255,.5);
+}
+
+@keyframes heartbeat{
+
+0%{
+transform:scale(1);
+}
+
+25%{
+transform:scale(1.15);
+}
+
+50%{
+transform:scale(1);
+}
+
+75%{
+transform:scale(1.15);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.card{
+display:none;
+max-width:800px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h1{
+color:#ff4d6d;
+margin-bottom:15px;
+}
+
+#typing{
+font-size:18px;
+line-height:1.8;
+color:#444;
+white-space:pre-line;
+}
+
+.gallery{
+display:none;
+margin-top:30px;
+}
+
+.gallery img{
+width:300px;
+max-width:90%;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,.3);
+opacity:0;
+transition:1s;
+}
+
+.heart{
+position:fixed;
+top:-50px;
+font-size:25px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+button{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+background:#ff4d6d;
+color:white;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+}
+
+.final{
+display:none;
+margin-top:30px;
+font-size:22px;
+font-weight:bold;
+color:#ff3366;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="lagu.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<div class="love-container" id="gift">
+
+<div class="love-heart">🤍</div>
+
+<p class="love-text">Klik Hatinyaa 🤍</p>
+
+</div>
+
+<div class="card" id="card">
+
+<h1>🎂 Selamat Ulang Tahun Sayang 🤍</h1>
+
+<p id="typing"></p>
+
+<button onclick="mulaiGaleri()">
+cobaa kamu liatt 🤍
+</button>
+
+<div class="gallery" id="gallery">
+<img id="slide">
+</div>
+
+<div class="final" id="final">
+🤍 Aku Sayang Kamu Hari Ini,
+Besok,
+Dan Besok Besoknya lagiii terusss Besoknyaa lagiiiii lagiiii 🤍
+</div>
+
+</div>
+</div>
+
+<script>
+
+const pesan =
+`Hari ini adalah hari spesial kamuu.
+
+Hari dimana dunia mendapatkan seorang bocill.
+
+Makasiiii yaa karena telah hadir dalam hidup aku.
+
+Terima kasih juga untuk semua tawa,
+dukungan,
+perhatian,
+marahnya juga,
+dan cinta yang kamu berikan.
+
+Semoga semua impian kamu tercapai.
+Semoga kesehatan selalu menyertaimu.
+Semoga kamu bahagia selalu.
+
+Dan semoga aku masih bisa menjadi bagian dari cerita indahmu.
+
+Selamat ulang tahun cintaku 🤍`;
+
+const gift = document.getElementById("gift");
+const card = document.getElementById("card");
+const typing = document.getElementById("typing");
+
+gift.onclick = ()=>{
+
+document.getElementById("music").play();
+
+document.getElementById("gift").style.display="none";
+card.style.display="block";
+
+let i=0;
+
+function ketik(){
+
+if(i<pesan.length){
+typing.innerHTML += pesan.charAt(i);
+i++;
+setTimeout(ketik,40);
+}
+
+}
+
+ketik();
+
+}
+
+const photos=[
+"foto1.jpeg",
+"foto2.jpeg",
+"foto3.jpeg",
+"foto4.jpeg",
+"foto5.jpg"
+];
+
+function mulaiGaleri(){
+
+document.getElementById("gallery").style.display="block";
+
+let index=0;
+
+const slide=document.getElementById("slide");
+
+slide.src=photos[0];
+slide.style.opacity=1;
+
+setInterval(()=>{
+
+slide.style.opacity=0;
+
+setTimeout(()=>{
+
+index++;
+
+if(index>=photos.length){
+index=0;
+}
+
+slide.src=photos[index];
+slide.style.opacity=1;
+
+},700);
+
+},3000);
+
+document.getElementById("final").style.display="block";
+}
+
+function heart(){
+
+const h=document.createElement("div");
+
+h.classList.add("heart");
+
+h.innerHTML="🤍";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=
+(Math.random()*3+2)+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},5000);
+
+}
+
+setInterval(heart,250);
+
+</script>
+
+</body>
+</html>
